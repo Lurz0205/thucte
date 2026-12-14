@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Hiện tượng Thực tế &amp; Bản chất PH1003 — Chương 4 đến Chương 8 (52 Câu)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #000000;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .meta {
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #000000;
+      padding: 8px 0;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      z-index: 10;
+    }
+
+    .reset-btn {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 15px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      padding: 3px 12px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .note {
+      border: 1px solid #000000;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 15.5px;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .jump-nav a {
+      color: #000000;
+      text-decoration: none;
+      border: 1px solid #999999;
+      padding: 2px 10px;
+    }
+
+    .jump-nav a:hover {
+      border-color: #000000;
+      background: #f5f5f5;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 4px;
+      margin: 26px 0 16px;
+      scroll-margin-top: 52px;
+    }
+
+    .question {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px dotted #999999;
+    }
+
+    .q-title {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .q-no {
+      font-weight: bold;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .opt-btn {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.45;
+      color: #000000;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      padding: 7px 11px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #000000;
+      background: #f5f5f5;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .opt-val {
+      flex: 1;
+    }
+
+    .opt-mark {
+      font-size: 14px;
+      font-weight: bold;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.is-correct {
+      border: 1.5px solid #000000;
+      background: #f2f2f2;
+      font-weight: bold;
+    }
+
+    .opt-btn.is-wrong {
+      border: 1px dashed #000000;
+      background: #ffffff;
+    }
+
+    .opt-btn.is-wrong .opt-val {
+      text-decoration: line-through;
+      color: #555555;
+    }
+
+    .opt-btn.is-muted {
+      border-color: #e5e5e5;
+      color: #666666;
+    }
+
+    .explanation {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-left: 2.5px solid #000000;
+      background: #fafafa;
+      font-size: 16px;
+    }
+
+    .exp-ans {
+      margin-bottom: 4px;
+    }
+
+    .exp-label {
+      margin-bottom: 4px;
+    }
+
+    .exp-item {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-key {
+      font-weight: bold;
+    }
+
+    .katex {
+      font-size: 1.03em;
+    }
+
+    @media print {
+      .topbar, .jump-nav {
+        display: none;
+      }
+      .question {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Trắc Nghiệm Hiện Tượng Thực Tế &amp; Lý Thuyết Bản Chất — Vật Lý 1 (PH1003)</h1>
+      <div class="meta">Phạm vi Chương 4 đến Chương 8 (52 câu) • Tổng hợp sát giáo trình &amp; đề thi cuối kỳ ĐHBK TP.HCM • Bấm trực tiếp để kiểm tra đáp án</div>
+    </header>
+
+    <div class="topbar">
+      <div id="status">Đã làm: 0/52 | Đúng: 0</div>
+      <button type="button" class="reset-btn" onclick="resetAll()">Làm lại</button>
+    </div>
+
+    <div class="note">
+      <strong>Quy ước áp dụng:</strong> Nguyên lý I viết dạng $\Delta U = A + Q$, trong đó $Q > 0$ là nhiệt lượng hệ nhận vào và $\delta A = -p\,dV$ ($A > 0$ là công hệ nhận vào). Các phương án được cân bằng độ dài và cấu trúc để tránh suy đoán theo hình thức câu chữ.
+    </div>
+
+    <nav class="jump-nav" aria-label="Chuyển nhanh theo chương">
+      <a href="#ch4">Chương 4 (Câu 1–11)</a>
+      <a href="#ch5">Chương 5 (Câu 12–22)</a>
+      <a href="#ch6">Chương 6 (Câu 23–32)</a>
+      <a href="#ch7">Chương 7 (Câu 33–42)</a>
+      <a href="#ch8">Chương 8 (Câu 43–52)</a>
+    </nav>
+
+    <h2 id="ch4">Phần I. Chương 4 — Chất Khí &amp; Thuyết Động Học Phân Tử (Câu 1 – Câu 11)</h2>
+
+    <div class="question" id="q-1" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 1.</span> Người ta nén khí gas vào ruột bật lửa ở nhiệt độ phòng; bên trong bật lửa gas tồn tại ở thể lỏng, còn khi mở van thì gas thoát ra ngoài ở thể khí. Khi xét việc dùng mô hình khí lý tưởng để mô tả quá trình hóa lỏng gas trong bật lửa, kết luận nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(1, 'A')"><span class="opt-key">A.</span><span class="opt-val">Xem là quá trình đẳng nhiệt vì nhiệt độ vỏ bật lửa cân bằng với nhiệt độ phòng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(1, 'B')"><span class="opt-key">B.</span><span class="opt-val">Xem là quá trình đẳng tích vì thể tích khoang chứa của bật lửa luôn không đổi.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(1, 'C')"><span class="opt-key">C.</span><span class="opt-val">Không áp dụng được vì khí lý tưởng bỏ qua lực tương tác nên không thể hóa lỏng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(1, 'D')"><span class="opt-key">D.</span><span class="opt-val">Xem là quá trình đẳng áp vì van nạp giữ áp suất trong bật lửa ngang khí quyển.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-1" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Quá trình có xảy ra chuyển pha khí – lỏng do lực hút giữa các phân tử, vượt ngoài phạm vi mô hình khí lý tưởng.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Không thể dùng đẳng quá trình của khí lý tưởng khi chất khí đã hóa lỏng và lượng chất biến thiên trong lúc bơm.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Khí lý tưởng bỏ qua thể tích riêng và lực tương tác ở xa giữa các phân tử nên không thể xảy ra sự chuyển pha hóa lỏng.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Áp suất hóa lỏng của gas (butan/propan) cao hơn áp suất khí quyển và gas lúc này biểu hiện rõ tính chất khí thực.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-2" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 2.</span> Xét hai hiện tượng thực tế sau đây (không giới hạn ở khí lý tưởng):<br>(1) Xịt mạnh khí gas từ bình xịt phòng lên mu bàn tay thấy luồng khí lạnh hơn không khí xung quanh.<br>(2) Nén chậm khí trong bình kín ngâm trong bể nước lớn đến áp suất cao để khí hóa lỏng mà nhiệt độ gần như không đổi.<br>Trường hợp nào có thể xem là gần với quá trình <strong>đẳng nhiệt</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(2, 'A')"><span class="opt-key">A.</span><span class="opt-val">Nhận định (1) đúng, nhận định (2) sai.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(2, 'B')"><span class="opt-key">B.</span><span class="opt-val">Nhận định (1) sai, nhận định (2) đúng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(2, 'C')"><span class="opt-key">C.</span><span class="opt-val">Cả hai nhận định (1) và (2) đều đúng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(2, 'D')"><span class="opt-key">D.</span><span class="opt-val">Cả hai nhận định (1) và (2) đều sai.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-2" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Khi xịt nhanh từ bình nén, khí giãn nở đột ngột (gần đoạn nhiệt, kết hợp bay hơi) làm nhiệt độ giảm mạnh, không phải đẳng nhiệt.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Trong (1) nhiệt độ giảm rõ rệt nên không đẳng nhiệt; trong (2) nén chậm và trao đổi nhiệt tốt với bể nước lớn giữ $T \approx \text{const}$ nên gần đẳng nhiệt (dù là khí thực hóa lỏng).</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Nhận định (1) có độ giảm nhiệt độ rõ rệt nên không phải quá trình đẳng nhiệt.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nhận định (2) duy trì nhiệt độ hầu như không đổi suốt quá trình nén nên thỏa mãn tính chất đẳng nhiệt.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-3" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 3.</span> Xét hai tình huống thực tế đối với không khí chứa bên trong vỏ bọc:<br>(1) Thân máy bay bị thủng một lỗ nhỏ, không khí thoát dần ra ngoài nhưng điều hòa vẫn giữ nhiệt độ cabin không đổi.<br>(2) Thổi liên tục nhiều hơi không khí vào một quả bóng bay cho đến khi bóng căng lên ở nhiệt độ phòng không đổi.<br>Có thể áp dụng trực tiếp hệ thức đẳng nhiệt $p_1 V_1 = p_2 V_2$ cho lượng khí bên trong vỏ bọc ở trường hợp nào?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(3, 'A')"><span class="opt-key">A.</span><span class="opt-val">Chỉ áp dụng được cho trường hợp (1).</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(3, 'B')"><span class="opt-key">B.</span><span class="opt-val">Chỉ áp dụng được cho trường hợp (2).</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(3, 'C')"><span class="opt-key">C.</span><span class="opt-val">Áp dụng được cho cả (1) và (2).</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(3, 'D')"><span class="opt-key">D.</span><span class="opt-val">Không áp dụng được cho cả (1) và (2).</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-3" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Trong (1), không khí thoát dần ra ngoài nên số mol khí $n$ trong cabin giảm, không phải khối khí xác định.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Trong (2), ta liên tục thổi thêm khí vào bóng nên lượng khí (số mol $n$) tăng lên.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Cả hai tình huống đều là hệ hở có sự thay đổi khối lượng khí bên trong.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Định luật Boyle–Mariotte ($p_1V_1 = p_2V_2$) chỉ áp dụng cho một lượng khí xác định ($n = \text{const}$) biến đổi đẳng nhiệt.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-4" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 4.</span> Một bánh xe đạp đã bơm căng để lâu dưới trời nắng gắt làm nhiệt độ không khí trong ruột xe tăng rõ rệt (coi thể tích ruột xe không đổi). Theo thuyết động học phân tử, nguyên nhân trực tiếp làm áp suất khí trong lốp tăng lên là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(4, 'A')"><span class="opt-key">A.</span><span class="opt-val">phân tử chuyển động nhanh hơn, va chạm vào thành lốp mạnh và dày hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(4, 'B')"><span class="opt-key">B.</span><span class="opt-val">mật độ phân tử khí trong ruột xe tăng lên khi khối khí giãn nở nhiệt.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(4, 'C')"><span class="opt-key">C.</span><span class="opt-val">thể tích riêng của từng phân tử khí tăng lên khi hấp thụ nhiệt từ nắng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(4, 'D')"><span class="opt-key">D.</span><span class="opt-val">lực đẩy tĩnh điện giữa các phân tử khí tăng mạnh khi nhiệt độ tăng cao.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-4" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Nhiệt độ tăng làm vận tốc chuyển động nhiệt tăng, khiến các phân tử va chạm vào thành ruột xe thường xuyên hơn và truyền xung lượng lớn hơn trong mỗi va chạm ($p = \frac{2}{3}n_0\overline{W}_t$).</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Ruột xe kín có số phân tử $N$ và thể tích $V$ không đổi nên mật độ phân tử $n_0 = N/V$ giữ nguyên.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Kích thước bản thân mỗi phân tử không giãn nở theo nhiệt độ; mô hình khí lý tưởng còn coi phân tử là chất điểm.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Áp suất khí chủ yếu do va chạm cơ học của phân tử lên thành bình, không phải lực đẩy tĩnh điện ở xa.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-5" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 5.</span> Hai quả bóng cao su giống hệt nhau, một quả bơm khí $\text{He}$ ($M = 4\text{ g/mol}$) và một quả bơm khí $\text{N}_2$ ($M = 28\text{ g/mol}$) tới cùng áp suất và nhiệt độ phòng. Sau một ngày, bóng $\text{He}$ xẹp nhanh hơn nhiều. Bỏ qua chênh lệch kích thước phân tử với vi lỗ cao su, yếu tố động học nào góp phần trực tiếp vào hiện tượng này?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(5, 'A')"><span class="opt-key">A.</span><span class="opt-val">Động năng tịnh tiến trung bình của phân tử $\text{He}$ lớn hơn phân tử $\text{N}_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(5, 'B')"><span class="opt-key">B.</span><span class="opt-val">Mật độ phân tử $\text{He}$ trong quả bóng cao hơn mật độ phân tử $\text{N}_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(5, 'C')"><span class="opt-key">C.</span><span class="opt-val">Vận tốc chuyển động nhiệt trung bình của phân tử $\text{He}$ lớn hơn $\text{N}_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(5, 'D')"><span class="opt-key">D.</span><span class="opt-val">Nội năng toàn phần của khối khí $\text{He}$ trong bóng lớn hơn khối khí $\text{N}_2$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-5" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Ở cùng nhiệt độ $T$, động năng tịnh tiến trung bình $\overline{W}_t = \frac{3}{2}k_BT$ của hai loại khí hoàn toàn bằng nhau.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Mật độ phân tử $n_0 = \frac{p}{k_BT}$ chỉ phụ thuộc $p$ và $T$ nên bằng nhau ở cả hai quả bóng.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Vì $v_c = \sqrt{\frac{3RT}{M}}$ tỉ lệ nghịch với $\sqrt{M}$, phân tử $\text{He}$ nhẹ hơn nên chuyển động nhanh hơn khoảng $2{,}65$ lần, va đập và khuếch tán qua các vi lỗ vỏ cao su nhanh hơn nhiều.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nội năng $U = \frac{i}{2}pV$; do $\text{He}$ đơn nguyên tử ($i=3$) còn $\text{N}_2$ lưỡng nguyên tử ($i=5$) nên $U_{\text{He}} < U_{\text{N}_2}$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-6" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 6.</span> Trong hiện tượng thực tế nào sau đây, cả ba thông số trạng thái $(p, V, T)$ của một lượng khí kín xác định đều thay đổi đồng thời?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(6, 'A')"><span class="opt-key">A.</span><span class="opt-val">Đun nóng bình thép đậy nắp kín chứa đầy không khí trên ngọn lửa nhỏ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(6, 'B')"><span class="opt-key">B.</span><span class="opt-val">Nhúng quả bóng bàn bị bẹp kín vào cốc nước nóng làm quả bóng phồng lên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(6, 'C')"><span class="opt-key">C.</span><span class="opt-val">Ép rất chậm pit-tông xi-lanh dẫn nhiệt tốt đặt trong phòng điều hòa ổn định.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(6, 'D')"><span class="opt-key">D.</span><span class="opt-val">Đun nóng chậm lượng khí trong xi-lanh có pit-tông nhẹ di chuyển tự do.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-6" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Bình thép cứng kín có thể tích $V$ gần như không đổi (quá trình đẳng tích).</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Khi nhúng quả bóng bàn bị bẹp kín vào nước nóng, nhiệt độ $T$ tăng làm khí giãn nở đẩy vỏ bóng phồng lên (thể tích $V$ tăng) đồng thời áp suất $p$ bên trong cũng thay đổi để thắng đàn hồi vỏ bóng.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Ép rất chậm trong xi-lanh dẫn nhiệt tốt ở nhiệt độ phòng ổn định là quá trình đẳng nhiệt ($T = \text{const}$).</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Pit-tông nhẹ di chuyển không ma sát luôn cân bằng với áp suất khí quyển ngoài nên đây là quá trình đẳng áp ($p = \text{const}$).</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-7" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 7.</span> Khi mang một gói bánh hàn kín (bên trong có chứa không khí) từ đồng bằng lên đỉnh núi cao có nhiệt độ hơi thấp hơn nhưng áp suất khí quyển giảm mạnh, ta thấy gói bánh căng phồng lên rõ rệt. Giải thích nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(7, 'A')"><span class="opt-key">A.</span><span class="opt-val">Độ ẩm trên núi thấp làm không khí bên ngoài khuếch tán thêm vào gói bánh.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(7, 'B')"><span class="opt-key">B.</span><span class="opt-val">Áp suất ngoài giảm mạnh hơn mức giảm nhiệt độ làm khí bên trong nở ra.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(7, 'C')"><span class="opt-key">C.</span><span class="opt-val">Nhiệt độ giảm làm phân tử khí co cụm lại và đẩy mạnh hơn vào lớp vỏ bánh.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(7, 'D')"><span class="opt-key">D.</span><span class="opt-val">Trọng trường trên núi yếu đi rõ rệt làm khí bên trong nhẹ hơn và tự nở ra.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-7" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Gói bánh hàn kín không cho không khí bên ngoài khuếch tán đáng kể vào trong để gây phồng ngay lập tức.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Theo phương trình trạng thái $V = \frac{nRT}{p}$, khi lên cao nhiệt độ tuyệt đối $T$ (Kelvin) giảm ít về tỉ lệ phần trăm, trong khi áp suất khí quyển $p$ giảm rất mạnh, nên thể tích $V$ tăng làm vỏ bánh căng phồng.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Nhiệt độ giảm làm động năng và áp suất khí có xu hướng giảm, không phải nguyên nhân đẩy căng vỏ bánh.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Gia tốc trọng trường thay đổi rất nhỏ theo độ cao vài kilômét, không phải nguyên nhân gây phồng gói bánh.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-8" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 8.</span> Một hang đá kín bên bờ biển chứa đầy không khí, phần miệng hang ở phía dưới bị ngập kín dưới mặt nước biển. Khi thủy triều dâng cao lên dần (coi nhiệt độ không khí trong hang không đổi và khí không rò rỉ), mực nước bên trong hang sẽ:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(8, 'A')"><span class="opt-key">A.</span><span class="opt-val">dâng lên theo nhưng luôn thấp hơn mực nước biển bên ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(8, 'B')"><span class="opt-key">B.</span><span class="opt-val">giữ nguyên vị trí cũ vì khối không khí kín chặn nước đi vào.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(8, 'C')"><span class="opt-key">C.</span><span class="opt-val">hạ thấp xuống vì không khí trong hang bị nén đẩy mạnh nước ra.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(8, 'D')"><span class="opt-key">D.</span><span class="opt-val">dâng lên ngang bằng hoàn toàn với mực nước biển ở bên ngoài.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-8" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Khi thủy triều dâng, áp suất thủy tĩnh tại miệng hang tăng, ép nước đi vào làm mực nước trong hang dâng lên; khí trong hang bị nén đẳng nhiệt tăng áp suất ($p_{\text{trong}} > p_0$) nên mực nước trong hang luôn thấp hơn mực nước ngoài.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Khí chịu nén được nên khi áp suất ngoài tăng, thể tích khí giảm cho phép nước tràn vào một phần.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Áp suất khí chỉ tăng sau khi bị nước nén giảm thể tích, không thể tự nén để đẩy mực nước hạ thấp xuống.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nếu mực nước trong và ngoài ngang nhau thì áp suất khí trong hang phải bằng $p_0$, mâu thuẫn với việc thể tích khí đã bị thu hẹp.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-9" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 9.</span> Xét một khối khí lý tưởng đồng nhất đang ở trạng thái cân bằng nhiệt trong bình kín ở nhiệt độ tuyệt đối $T$. Nhận định nào sau đây <strong>sai</strong> về chuyển động vi mô của các phân tử khí?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(9, 'A')"><span class="opt-key">A.</span><span class="opt-val">Các phân tử khí có vận tốc khác nhau về cả độ lớn lẫn phương chuyển động.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(9, 'B')"><span class="opt-key">B.</span><span class="opt-val">Các phân tử chỉ tương tác với nhau khi va chạm đàn hồi trực tiếp với nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(9, 'C')"><span class="opt-key">C.</span><span class="opt-val">Mọi phân tử khí trong bình đều có cùng giá trị động năng tịnh tiến tức thời.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(9, 'D')"><span class="opt-key">D.</span><span class="opt-val">Vận tốc căn quân phương không phải giá trị vận tốc cực đại của các phân tử.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-9" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng (không chọn). Chuyển động nhiệt là hỗn loạn nên vận tốc từng phân tử phân bố theo phân bố Maxwell, khác nhau cả hướng và độ lớn.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng (không chọn). Khí lý tưởng bỏ qua lực tương tác ở xa, nhưng các phân tử vẫn va chạm đàn hồi với nhau và với thành bình.</div><div class="exp-item"><span class="exp-key">C.</span> Sai (đáp án cần chọn). Chỉ *động năng tịnh tiến trung bình* của các phân tử mới bằng nhau ($\frac{3}{2}k_BT$); tại mỗi thời điểm từng phân tử riêng lẻ có tốc độ và động năng khác nhau.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng (không chọn). Vận tốc căn quân phương $v_c = \sqrt{\overline{v^2}}$ là giá trị đặc trưng trung bình, luôn tồn tại các phân tử chuyển động nhanh hơn hoặc chậm hơn $v_c$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-10" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 10.</span> Xét bản chất nhiệt học của vật chất khi nhiệt độ thay đổi (từ sự nở nhiệt thông thường đến giới hạn độ không tuyệt đối $T \to 0\text{ K}$), phát biểu nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(10, 'A')"><span class="opt-key">A.</span><span class="opt-val">Vật rắn nở vì nhiệt chủ yếu là do kích thước riêng của từng nguyên tử to ra.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(10, 'B')"><span class="opt-key">B.</span><span class="opt-val">Sự nở vì nhiệt là hệ quả của việc khoảng cách trung bình giữa các phân tử tăng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(10, 'C')"><span class="opt-key">C.</span><span class="opt-val">Tại độ không tuyệt đối $0\text{ K}$, khối lượng riêng của khí trong bình kín bằng không.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(10, 'D')"><span class="opt-key">D.</span><span class="opt-val">Mọi chất khí thực đều giữ nguyên thể khí tới sát $0\text{ K}$ rồi mới đột ngột hóa rắn.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-10" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Kích thước bản thân nguyên tử hầu như không đổi; vật nở ra do biên độ dao động nhiệt bất đối xứng làm tăng khoảng cách trung bình giữa chúng.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Khi nhận nhiệt, các nguyên tử/phân tử dao động mạnh hơn quanh vị trí cân bằng làm khoảng cách trung bình giữa chúng tăng lên, dẫn tới sự giãn nở nhiệt vĩ mô.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Trong bình kín có khối lượng $m$ và thể tích $V$ cố định nên khối lượng riêng $\rho = m/V$ không triệt tiêu.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Mọi chất khí thực đều hóa lỏng và hóa rắn ở các nhiệt độ cao hơn $0\text{ K}$ rất nhiều.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-11" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 11.</span> Bật lò sưởi làm nhiệt độ không khí trong một căn phòng (có khe hở thông với khí quyển nên áp suất trong phòng luôn bằng áp suất khí quyển $p_0$) tăng từ $15^\circ\text{C}$ lên $25^\circ\text{C}$. Khi ổn định, tổng nội năng của lượng không khí còn lại trong phòng so với ban đầu:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(11, 'A')"><span class="opt-key">A.</span><span class="opt-val">không đổi vì tích $p_0 V$ của phòng giữ nguyên dù một phần khí đã thoát ra.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(11, 'B')"><span class="opt-key">B.</span><span class="opt-val">tăng lên vì nhiệt độ tuyệt đối của toàn bộ không khí trong phòng đã tăng lên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(11, 'C')"><span class="opt-key">C.</span><span class="opt-val">giảm xuống vì một phần không khí thoát ra khe hở làm giảm khối lượng trong phòng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(11, 'D')"><span class="opt-key">D.</span><span class="opt-val">tăng gấp rưỡi vì phân tử khí nhận thêm bậc tự do quay khi nhiệt độ phòng tăng.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-11" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Coi không khí là khí lý tưởng ($i \approx 5$), tổng nội năng là $U = \frac{i}{2}nRT = \frac{i}{2}p_0V$. Vì $p_0$ và thể tích phòng $V$ không đổi, khi $T$ tăng thì số mol $n$ giảm tỉ lệ nghịch sao cho $nT = \text{const}$, nên $U$ không đổi.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Nhiệt độ mỗi mol khí tăng nhưng một phần không khí đã thoát ra ngoài qua khe hở làm giảm số mol $n$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Mức giảm số mol $n$ và mức tăng nhiệt độ tuyệt đối $T$ bù trừ chính xác cho nhau nên $U$ không giảm.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Ở khoảng $15^\circ\text{C} - 25^\circ\text{C}$, các bậc tự do quay của $\text{N}_2, \text{O}_2$ đã được kích thích sẵn nên $i$ không đổi.</div></div>
+      </div>
+    </div>
+    <h2 id="ch5">Phần II. Chương 5 — Các Nguyên Lý Nhiệt Động Lực Học &amp; Entropy (Câu 12 – Câu 22)</h2>
+
+    <div class="question" id="q-12" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 12.</span> Khi mở nhanh nắp một chai nước ngọt có gas (hoặc chai champagne) đang ướp mát, ta thấy khí thoát ra mạnh và xuất hiện ngay một làn sương mờ mỏng phía trên mặt thoáng chất lỏng. Hiện tượng xuất hiện làn sương này được giải thích gần đúng bằng quá trình:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(12, 'A')"><span class="opt-key">A.</span><span class="opt-val">giãn nở đẳng nhiệt làm áp suất giảm và hơi nước ngưng tụ ngay ở nhiệt độ cũ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(12, 'B')"><span class="opt-key">B.</span><span class="opt-val">nén đoạn nhiệt của không khí bên ngoài tràn vào cổ chai đẩy hơi nước đọng lại.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(12, 'C')"><span class="opt-key">C.</span><span class="opt-val">giãn nở đẳng áp làm khí nhận nhiệt lượng từ cổ chai và kéo hơi nước bay lên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(12, 'D')"><span class="opt-key">D.</span><span class="opt-val">giãn nở nhanh gần đoạn nhiệt làm nhiệt độ khí giảm mạnh gây ngưng tụ hơi nước.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-12" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Mở nắp diễn ra rất nhanh nên nhiệt độ khí giảm đột ngột chứ không phải quá trình đẳng nhiệt.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Áp suất trong chai lớn hơn khí quyển nên khí từ trong chai phụt ra ngoài chứ không phải không khí ngoài tràn vào nén lại.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Áp suất trong cổ chai giảm mạnh từ áp suất cao xuống áp suất khí quyển, không phải quá trình đẳng áp.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Khí nén ở cổ chai giãn nở cực nhanh khi mở nắp nên hầu như không kịp trao đổi nhiệt ($Q \approx 0$, gần đoạn nhiệt), khí sinh công làm giảm nội năng và hạ nhiệt độ xuống dưới điểm sương khiến hơi nước ngưng tụ thành làn sương mờ.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-13" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 13.</span> Xét hai thao tác thực tế sau đây (không giới hạn ở đối tượng khí lý tưởng):<br>(1) Kéo giãn rất nhanh một sợi dây cao su đàn hồi.<br>(2) Bóp bẹp rất nhanh một quả bóng bàn kín.<br>Trường hợp nào có thể xem là gần với một quá trình <strong>đoạn nhiệt</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(13, 'A')"><span class="opt-key">A.</span><span class="opt-val">Trường hợp (1) đúng, trường hợp (2) sai.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(13, 'B')"><span class="opt-key">B.</span><span class="opt-val">Trường hợp (1) sai, trường hợp (2) đúng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(13, 'C')"><span class="opt-key">C.</span><span class="opt-val">Cả hai trường hợp (1) và (2) đều đúng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(13, 'D')"><span class="opt-key">D.</span><span class="opt-val">Cả hai trường hợp (1) và (2) đều sai.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-13" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Bóp bẹp nhanh quả bóng bàn làm khí bên trong bị nén rất nhanh, không kịp truyền nhiệt ra ngoài nên cũng gần đoạn nhiệt.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Quá trình đoạn nhiệt không giới hạn ở chất khí; kéo giãn rất nhanh sợi cao su hầu như không kịp trao đổi nhiệt với không khí nên cũng là quá trình gần đoạn nhiệt (sợi cao su thực tế nóng nhẹ lên).</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Điểm cốt lõi của quá trình đoạn nhiệt là $Q \approx 0$; mọi biến đổi cơ nhiệt diễn ra đủ nhanh để hệ không kịp trao đổi nhiệt đáng kể với môi trường đều có thể xem là gần đoạn nhiệt.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Cả hai thao tác diễn ra rất nhanh nên nhiệt lượng trao đổi với môi trường hầu như không đáng kể.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-14" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 14.</span> Trong khí quyển, không khí nóng nhẹ hơn nên có xu hướng bốc lên cao, nhưng thực tế khi ta leo lên vùng núi cao lại cảm thấy không khí mát mẻ hơn nhiều so với đồng bằng. Nguyên nhân nhiệt động lực học chính của hiện tượng này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(14, 'A')"><span class="opt-key">A.</span><span class="opt-val">khối khí bốc lên vùng áp suất thấp bị giãn nở, giảm nội năng nên nhiệt độ giảm đi.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(14, 'B')"><span class="opt-key">B.</span><span class="opt-val">mật độ không khí trên núi thấp hơn nên khả năng giữ bức xạ Mặt Trời kém hơn nhiều.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(14, 'C')"><span class="opt-key">C.</span><span class="opt-val">độ ẩm không khí ở vùng núi cao luôn lớn hơn nên hút nhiệt từ da người nhanh hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(14, 'D')"><span class="opt-key">D.</span><span class="opt-val">các luồng gió trên núi cao thổi liên tục tạo cảm giác mát chứ nhiệt độ không giảm.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-14" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Khi khối khí ấm bốc lên cao vào vùng có áp suất khí quyển thấp hơn, nó giãn nở (gần đoạn nhiệt do dẫn nhiệt khí quyển rất chậm), thực hiện công đẩy môi trường nên nội năng giảm $\Rightarrow$ nhiệt độ giảm dần theo độ cao.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Dù không khí loãng hơn, cơ chế trực tiếp làm lạnh luồng khí đối lưu đi lên cao là quá trình giãn nở đoạn nhiệt.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Độ ẩm cao không làm hạ nhiệt độ không khí; thực tế không khí trên núi thường khô hơn và nhiệt độ thực đo bằng nhiệt kế thấp hơn rõ rệt.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nhiệt độ thực của không khí giảm trung bình khoảng $0{,}6^\circ\text{C}$ mỗi khi lên cao $100\text{ m}$, không chỉ là cảm giác do gió.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-15" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 15.</span> Khi dùng bơm tay bơm nén nhanh không khí vào ruột xe đạp, đầu bơm nóng lên rõ rệt; ngược lại khi nhấn van xả nhanh khí từ lốp căng ra ngoài, luồng khí thoát ra mát lạnh. Cơ chế nhiệt động học giải thích hai hiện tượng này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(15, 'A')"><span class="opt-key">A.</span><span class="opt-val">khí nhận nhiệt từ thành ống khi bơm và truyền nhiệt cho đầu van khi xả.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(15, 'B')"><span class="opt-key">B.</span><span class="opt-val">nén nhanh khí nhận công tăng nội năng, xả nhanh sinh công giảm nội năng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(15, 'C')"><span class="opt-key">C.</span><span class="opt-val">thể tích riêng phân tử giảm khi nén mạnh và nở rộng khi xả nhanh ra ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(15, 'D')"><span class="opt-key">D.</span><span class="opt-val">quá trình bơm là đẳng tích tăng áp, còn quá trình xả là đẳng áp giảm nhiệt.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-15" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Ban đầu thành ống bơm ở nhiệt độ phòng; chính khối khí bị nén nóng lên mới truyền nhiệt làm nóng thân bơm.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Do thao tác nhanh ($Q \approx 0$, gần đoạn nhiệt), khi nén khí nhận công ($A > 0$) nên $\Delta U = A > 0$ (nhiệt độ tăng); khi xả nhanh khí giãn nở sinh công đẩy khí quyển ($A < 0$) nên $\Delta U < 0$ (nhiệt độ giảm).</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Kích thước bản thân phân tử không thay đổi khi nén hay giãn nở.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Cả hai quá trình đều có áp suất, thể tích và nhiệt độ biến đổi đồng thời (gần đoạn nhiệt), không phải đẳng tích hay đẳng áp.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-16" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 16.</span> Khi chà xát mạnh hai miếng kim loại vào nhau, cả hai miếng nóng lên rõ rệt dù không đặt gần nguồn nhiệt nào. Đánh giá nào sau đây <strong>đúng</strong> khi vận dụng Nguyên lý I Nhiệt động lực học vào hiện tượng này?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(16, 'A')"><span class="opt-key">A.</span><span class="opt-val">Không áp dụng được vì Nguyên lý I chỉ xây dựng cho hệ chất khí lý tưởng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(16, 'B')"><span class="opt-key">B.</span><span class="opt-val">Không áp dụng được vì ma sát là quá trình bất thuận nghịch gây mất năng lượng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(16, 'C')"><span class="opt-key">C.</span><span class="opt-val">Áp dụng được vì vật nhận trực tiếp nhiệt lượng từ không khí qua mặt tiếp xúc.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(16, 'D')"><span class="opt-key">D.</span><span class="opt-val">Áp dụng được vì công cơ học của lực ma sát chuyển hóa thành nội năng của vật.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-16" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Nguyên lý I là định luật bảo toàn năng lượng tổng quát, đúng cho cả vật rắn, chất lỏng và chất khí.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Mọi quá trình bất thuận nghịch (kể cả ma sát) vẫn tuân thủ tuyệt đối Nguyên lý I; năng lượng không mất đi mà chuyển hóa dạng.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Không khí xung quanh mát hơn hai miếng kim loại nên không thể truyền nhiệt vào làm chúng nóng lên.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Trong $\Delta U = A + Q$, ở đây $Q \approx 0$ nhưng công cơ học $A > 0$ do lực ma sát thực hiện làm tăng nội năng $\Delta U > 0$ của hai miếng kim loại.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-17" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 17.</span> Xét tác nhân công tác (khí hoặc môi chất) trong các thiết bị nhiệt thực tế sau đây, thiết bị nào hoạt động như một <strong>hệ nhiệt động hở</strong> qua mỗi chu kỳ vận hành?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(17, 'A')"><span class="opt-key">A.</span><span class="opt-val">Động cơ đốt trong bốn kỳ trên xe máy và ô tô thông thường.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(17, 'B')"><span class="opt-key">B.</span><span class="opt-val">Tủ lạnh gia đình xét riêng vòng tuần hoàn gas làm lạnh kín.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(17, 'C')"><span class="opt-key">C.</span><span class="opt-val">Máy điều hòa không khí xét riêng vòng tuần hoàn môi chất.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(17, 'D')"><span class="opt-key">D.</span><span class="opt-val">Chu trình nước – hơi tuần hoàn kín trong nhà máy nhiệt điện.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-17" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Động cơ đốt trong liên tục hút hỗn hợp không khí – nhiên liệu mới vào xi-lanh ở kỳ nạp và đẩy khí cháy ra ngoài ở kỳ xả, có trao đổi cả chất và năng lượng với môi trường nên là hệ hở.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Gas lạnh trong tủ lạnh luân chuyển khép kín trong ống đồng, không trao đổi vật chất với môi trường (hệ kín).</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Môi chất lạnh trong điều hòa tuần hoàn trong mạch ống kín, chỉ trao đổi công và nhiệt (hệ kín).</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nước hóa hơi qua tuabin rồi ngưng tụ quay lại nồi hơi trong vòng kín không thất thoát chất (hệ kín).</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-18" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 18.</span> Vào ngày nắng nóng, một người đóng kín cửa phòng (coi phòng cách nhiệt với bên ngoài) rồi mở toang cánh cửa tủ lạnh đang cắm điện với hy vọng làm mát phòng. Sau một thời gian vận hành, nhiệt độ trung bình trong phòng sẽ:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(18, 'A')"><span class="opt-key">A.</span><span class="opt-val">giảm dần vì nhiệt lượng hút vào ngăn đá luôn lớn hơn nhiệt tỏa ở dàn nóng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(18, 'B')"><span class="opt-key">B.</span><span class="opt-val">tăng lên vì nhiệt tỏa ở dàn nóng lớn hơn nhiệt hút vào đúng bằng công điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(18, 'C')"><span class="opt-key">C.</span><span class="opt-val">không đổi vì nhiệt hút ở dàn lạnh và nhiệt tỏa ở dàn nóng triệt tiêu nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(18, 'D')"><span class="opt-key">D.</span><span class="opt-val">giảm trước rồi giữ ổn định khi không khí phòng cân bằng với nhiệt độ ngăn mát.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-18" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Theo Nguyên lý I cho máy lạnh, nhiệt tỏa ở dàn nóng $|Q_1| = |Q_2| + |A_{\text{điện}}|$ luôn lớn hơn nhiệt hút ở dàn lạnh $|Q_2|$.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Xét toàn bộ căn phòng kín, tủ lạnh lấy nhiệt $Q_2$ từ không khí phòng nhưng lại xả trả vào chính căn phòng đó nhiệt lượng $Q_1 = Q_2 + A_{\text{điện}}$. Năng lượng điện tiêu thụ đi vào phòng biến thành nhiệt nên phòng nóng lên.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Bỏ sót công điện mà máy nén nhận từ lưới điện và tỏa thành nhiệt ra dàn nóng phía sau tủ.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Không có đường xả nhiệt ra bên ngoài phòng kín nên nhiệt độ trung bình trong phòng chỉ tăng liên tục.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-19" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 19.</span> Khi liên hệ Nguyên lý I và Nguyên lý II Nhiệt động lực học với hoạt động của các máy móc thực tế, phát biểu nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(19, 'A')"><span class="opt-key">A.</span><span class="opt-val">Hao phí năng lượng máy móc làm sai Nguyên lý I vì có ma sát sinh nhiệt.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(19, 'B')"><span class="opt-key">B.</span><span class="opt-val">Máy lạnh làm phòng trật tự hơn làm sai Nguyên lý II vì giảm độ hỗn loạn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(19, 'C')"><span class="opt-key">C.</span><span class="opt-val">Động cơ máy bay hiệu suất cao hơn xe máy vì chênh lệch hai nguồn rất lớn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(19, 'D')"><span class="opt-key">D.</span><span class="opt-val">Nguyên lý II chỉ đúng với khí lý tưởng vì vật rắn không trao đổi nhiệt.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-19" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Hao phí năng lượng chỉ là phần năng lượng chuyển thành nhiệt vô ích tỏa ra môi trường; tổng năng lượng vẫn bảo toàn tuyệt đối theo Nguyên lý I.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Căn phòng bật điều hòa là hệ không cô lập; tính cả cục nóng ngoài trời thì tổng entropy của hệ cô lập (phòng + môi trường ngoài) vẫn tăng, hoàn toàn phù hợp Nguyên lý II.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Theo giới hạn Carnot $\eta_C = 1 - T_2/T_1$, động cơ tua-bin máy bay đốt cháy ở nhiệt độ cao trong khi không khí tầng cao rất lạnh ($T_2$ nhỏ), tạo chênh lệch nhiệt độ lớn giúp hiệu suất cao hơn động cơ xe máy.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Cả Nguyên lý I và Nguyên lý II đều là các quy luật phổ quát đúng cho mọi vật rắn, lỏng và khí.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-20" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 20.</span> Một động cơ nhiệt hoạt động theo chu trình kín giữa hai nguồn nhiệt $1500\text{ K}$ và $500\text{ K}$, mỗi giây nhận nhiệt lượng $15\text{ kJ}$ từ nguồn nóng. Một kỹ sư đề xuất cải tiến để động cơ đạt công suất cơ học $12\text{ kW}$. Đánh giá nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(20, 'A')"><span class="opt-key">A.</span><span class="opt-val">Thực hiện được nếu triệt tiêu hoàn toàn ma sát và tổn thất nhiệt ra vỏ máy.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(20, 'B')"><span class="opt-key">B.</span><span class="opt-val">Thực hiện được nếu thay tác nhân khí thông thường bằng khí đơn nguyên tử.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(20, 'C')"><span class="opt-key">C.</span><span class="opt-val">Không thể thực hiện được vì vi phạm định luật bảo toàn năng lượng của hệ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(20, 'D')"><span class="opt-key">D.</span><span class="opt-val">Không thể thực hiện được vì yêu cầu hiệu suất $80\%$ vượt giới hạn Carnot.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-20" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Ngay cả khi loại bỏ hoàn toàn ma sát (chu trình thuận nghịch lý tưởng), hiệu suất vẫn không vượt quá hiệu suất Carnot.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Hiệu suất cực đại Carnot chỉ phụ thuộc nhiệt độ tuyệt đối hai nguồn nhiệt, không phụ thuộc bản chất chất khí.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Công suất cơ học $12\text{ kW}$ nhỏ hơn công suất nhiệt nhận vào $15\text{ kW}$ nên không vi phạm Nguyên lý I (bảo toàn năng lượng).</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Hiệu suất tối đa là $\eta_C = 1 - \frac{500}{1500} = 66{,}7\%$ (công suất tối đa $10\text{ kW}$). Mức $\eta = \frac{12}{15} = 80\% > \eta_C$ vi phạm Nguyên lý II.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-21" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 21.</span> Thả một cục nước đá vào một lượng nước nóng, cả hai đặt trong bình kín cách nhiệt hoàn toàn với môi trường xung quanh. Khi hệ đạt tới trạng thái cân bằng nhiệt cuối cùng, kết luận nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(21, 'A')"><span class="opt-key">A.</span><span class="opt-val">Nước đá có thể chưa tan hết, và tổng entropy của cả hệ tăng lên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(21, 'B')"><span class="opt-key">B.</span><span class="opt-val">Nước đá chắc chắn phải tan hết, và tổng entropy của cả hệ tăng lên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(21, 'C')"><span class="opt-key">C.</span><span class="opt-val">Nước đá có thể chưa tan hết, và tổng entropy của cả hệ không đổi.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(21, 'D')"><span class="opt-key">D.</span><span class="opt-val">Nước đá chắc chắn phải tan hết, và tổng entropy của cả hệ giảm đi.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-21" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Tùy khối lượng và nhiệt độ ban đầu của đá và nước nóng mà trạng thái cân bằng ở $0^\circ\text{C}$ có thể vẫn còn một phần đá chưa tan hết; nhưng vì trao đổi nhiệt tự phát trong hệ cô lập là quá trình bất thuận nghịch nên $\Delta S_{\text{hệ}} > 0$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Nếu lượng nước đá lớn và nước nóng ít thì nhiệt lượng tỏa ra không đủ làm tan toàn bộ cục đá.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Bình cách nhiệt nên $Q_{\text{ngoài}} = 0$, nhưng quá trình truyền nhiệt ở chênh lệch nhiệt độ hữu hạn là bất thuận nghịch nên $\Delta S > 0$, không bằng $0$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Entropy của một hệ cô lập không bao giờ giảm trong các quá trình tự phát.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-22" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 22.</span> Xét hai quá trình thực tế: (I) Nhiệt lượng tự truyền từ bát mì nóng sang không khí lạnh hơn trong phòng kín cách nhiệt; (II) Đặt khay nước lỏng vào ngăn đông tủ lạnh đang chạy để nước kết tinh thành đá. Nhận định nào sau đây <strong>đúng</strong> về biến thiên entropy?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(22, 'A')"><span class="opt-key">A.</span><span class="opt-val">Trong (I), độ giảm entropy bát mì bằng đúng độ tăng entropy không khí phòng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(22, 'B')"><span class="opt-key">B.</span><span class="opt-val">Trong (II), nước đông đặc trật tự hơn nên tổng entropy của tủ và phòng giảm đi.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(22, 'C')"><span class="opt-key">C.</span><span class="opt-val">Trong (I), độ giảm entropy bát mì nhỏ hơn độ tăng entropy không khí nên tổng tăng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(22, 'D')"><span class="opt-key">D.</span><span class="opt-val">Trong (II), nước đông đặc ở $0^\circ\text{C}$ không đổi nhiệt độ nên entropy của nước không đổi.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-22" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Với cùng lượng nhiệt $Q$, vì $T_{\text{mì}} > T_{\text{phòng}}$ nên $|\Delta S_{\text{mì}}| = Q/T_{\text{mì}} < Q/T_{\text{phòng}} = \Delta S_{\text{phòng}}$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Entropy riêng của nước giảm, nhưng tủ lạnh xả lượng nhiệt lớn hơn ra phòng làm entropy phòng tăng vượt mức giảm đó nên tổng entropy vẫn tăng.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Nhiệt độ càng cao thì khi trao đổi cùng lượng nhiệt $Q$, độ biến thiên entropy $|\Delta S| = Q/T$ càng nhỏ. Do đó tổng entropy của hệ cô lập (bát mì + phòng) luôn tăng.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Khi đông đặc ở $273\text{ K}$, nước tỏa ẩn nhiệt $Q < 0$ nên entropy của nước giảm ($\Delta S = Q/T < 0$).</div></div>
+      </div>
+    </div>
+    <h2 id="ch6">Phần III. Chương 6 — Trường Tĩnh Điện Trong Chân Không (Câu 23 – Câu 32)</h2>
+
+    <div class="question" id="q-23" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 23.</span> Cho một quả cầu bằng đồng trung hòa về điện chạm vào một thanh dài bằng sắt đang nhiễm điện dương (cả hai gắn trên đế cách điện), rồi tách chúng ra. Phát biểu nào sau đây <strong>đúng</strong> về quá trình xảy ra khi hai vật tiếp xúc?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(23, 'A')"><span class="opt-key">A.</span><span class="opt-val">Electron tự do từ quả cầu đồng chạy sang thanh sắt đến khi điện thế hai vật bằng nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(23, 'B')"><span class="opt-key">B.</span><span class="opt-val">Electron tự do từ quả cầu đồng chạy sang thanh sắt đến khi điện tích hai vật bằng nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(23, 'C')"><span class="opt-key">C.</span><span class="opt-val">Điện tích dương từ thanh sắt chạy sang quả cầu đồng đến khi điện tích hai vật bằng nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(23, 'D')"><span class="opt-key">D.</span><span class="opt-val">Điện tích dương từ thanh sắt chạy sang quả cầu đồng đến khi điện thế hai vật bằng nhau.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-23" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Hạt tải tự do trong kim loại là electron mang điện âm. Electron chạy từ vật điện thế thấp (đồng trung hòa) sang vật điện thế cao (sắt dương) cho tới khi hai vật đạt cùng điện thế (cân bằng tĩnh điện). Do khác hình dạng và kích thước nên điện tích cuối cùng trên hai vật không bằng nhau.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Hai vật dẫn khác hình dạng (quả cầu và thanh dài) có điện dung khác nhau nên khi đẳng thế sẽ mang điện tích khác nhau.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Các ion dương trong kim loại rắn nằm cố định ở nút mạng tinh thể, không dịch chuyển từ vật này sang vật khác.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Hạt chuyển động giữa hai vật dẫn kim loại là electron tự do, không phải điện tích dương.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-24" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 24.</span> Hai quả cầu kim loại nhỏ giống hệt nhau mang điện tích cùng dấu nhưng khác độ lớn ($q_1 \neq q_2$), đặt cách nhau khoảng $r$ trong không khí thì đẩy nhau với lực $F_1$. Cho hai quả cầu chạm nhau rồi đưa lại đúng khoảng cách $r$ ban đầu, lực đẩy mới $F_2$ thỏa mãn:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(24, 'A')"><span class="opt-key">A.</span><span class="opt-val">$F_2 < F_1$ vì một phần năng lượng điện bị tiêu hao thành nhiệt khi chạm.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(24, 'B')"><span class="opt-key">B.</span><span class="opt-val">$F_2 > F_1$ vì sau khi chia đều điện tích thì tích hai điện tích tăng lên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(24, 'C')"><span class="opt-key">C.</span><span class="opt-val">$F_2 = F_1$ vì tổng điện tích của hệ hai quả cầu được bảo toàn hoàn toàn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(24, 'D')"><span class="opt-key">D.</span><span class="opt-val">$F_2 = 0$ vì hai quả cầu đạt cân bằng điện thế nên không còn đẩy nhau nữa.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-24" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Dù có tiêu hao nhiệt khi electron dịch chuyển lúc chạm, độ lớn lực Coulomb phụ thuộc tích $|q'_1 q'_2|$, và tích này lớn hơn $|q_1 q_2|$.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Sau khi chạm, hai quả cầu giống hệt nhau chia đều điện tích $q' = \frac{q_1+q_2}{2}$. Theo bất đẳng thức Cauchy, vì $q_1, q_2$ cùng dấu và $q_1 \neq q_2$ nên $\left(\frac{q_1+q_2}{2}\right)^2 > q_1q_2 \Rightarrow F_2 > F_1$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Tổng $q_1 + q_2$ được bảo toàn nhưng tích hai điện tích thay đổi nên lực Coulomb không giữ nguyên.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Hai quả cầu có cùng điện thế cùng dấu nên vẫn mang điện tích cùng dấu và đẩy nhau.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-25" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 25.</span> Trong mô hình nguyên tử hành tinh, electron và hạt nhân tương tác đồng thời qua hai lực là lực tĩnh điện và lực hấp dẫn. Khi khảo sát cấu trúc nguyên tử, phát biểu nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(25, 'A')"><span class="opt-key">A.</span><span class="opt-val">Lực hấp dẫn chỉ đáng kể ở lớp vỏ gần hạt nhân, còn ở lớp vỏ xa thì bỏ qua.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(25, 'B')"><span class="opt-key">B.</span><span class="opt-val">Hai lực này là hai biểu hiện của cùng một lực do công thức cùng tỉ lệ $1/r^2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(25, 'C')"><span class="opt-key">C.</span><span class="opt-val">Lực hấp dẫn chỉ tác động lên lớp electron ngoài cùng mà không tác động lớp trong.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(25, 'D')"><span class="opt-key">D.</span><span class="opt-val">Lực hấp dẫn quá nhỏ so với lực tĩnh điện ở mọi khoảng cách nên có thể bỏ qua.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-25" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Cả hai lực đều tỉ lệ nghịch với $r^2$, nên tỉ số độ lớn giữa chúng không phụ thuộc khoảng cách $r$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Lực hấp dẫn (tương tác giữa các khối lượng) và lực tĩnh điện (tương tác giữa các điện tích) là hai tương tác cơ bản hoàn toàn khác nhau về bản chất.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Mọi hạt có khối lượng đều chịu tương tác hấp dẫn ở mọi khoảng cách.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Với electron và proton, $\frac{F_e}{F_g} = \frac{ke^2}{Gm_em_p} \approx 2{,}3\times 10^{39}$ không đổi theo $r$, nên lực hấp dẫn hoàn toàn không đáng kể trong quy mô nguyên tử.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-26" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 26.</span> Giả sử bên trong hạt nhân nguyên tử (chứa nhiều proton mang điện dương ở khoảng cách cực gần) chỉ tồn tại hai lực là lực tĩnh điện và lực hấp dẫn. Nhận định nào sau đây <strong>đúng</strong> về tính bền vững của hạt nhân trong giả thiết đó?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(26, 'A')"><span class="opt-key">A.</span><span class="opt-val">Hạt nhân vẫn bền vững vì lực hấp dẫn ở khoảng cách cực nhỏ lớn hơn lực đẩy điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(26, 'B')"><span class="opt-key">B.</span><span class="opt-val">Hạt nhân vẫn bền vững vì lực hút của các electron ngoài vỏ cân bằng lực đẩy proton.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(26, 'C')"><span class="opt-key">C.</span><span class="opt-val">Hạt nhân không thể tồn tại vì lực đẩy tĩnh điện giữa các proton lớn hơn rất nhiều.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(26, 'D')"><span class="opt-key">D.</span><span class="opt-val">Hạt nhân vẫn bền vững vì các proton đứng yên nên không sinh ra lực đẩy tĩnh điện.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-26" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Dù khoảng cách $r$ cực nhỏ ($\sim 10^{-15}\text{ m}$), tỉ số $F_e/F_g \approx 10^{36}$ không phụ thuộc $r$ nên lực đẩy Coulomb vẫn áp đảo tuyệt đối lực hút hấp dẫn.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Các electron lớp vỏ nằm xa hạt nhân hơn rất nhiều và phân bố gần đối xứng xung quanh nên không thể giữ các proton dính lại với nhau.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Nếu chỉ có lực tĩnh điện và lực hấp dẫn, lực đẩy Coulomb giữa các proton sẽ lập tức phá vỡ hạt nhân; thực tế hạt nhân tồn tại nhờ lực hạt nhân mạnh (tương tác mạnh) có bán kính tác dụng rất ngắn.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Lực tĩnh điện Coulomb tác dụng lên cả các điện tích đứng yên.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-27" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 27.</span> Sau khi chải tóc khô, chiếc lược nhựa nhiễm điện âm có thể hút các mẩu giấy vụn vốn đang trung hòa về điện. Nguyên nhân trực tiếp tạo ra hợp lực hút này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(27, 'A')"><span class="opt-key">A.</span><span class="opt-val">giấy vụn nhận thêm điện tích dương từ không khí ẩm xung quanh nên bị hút lại.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(27, 'B')"><span class="opt-key">B.</span><span class="opt-val">điện trường đều quanh chiếc lược đẩy toàn bộ electron trong mẩu giấy thoát ra.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(27, 'C')"><span class="opt-key">C.</span><span class="opt-val">các phân tử giấy luôn mang sẵn điện tích dương dư nên bị vật nhiễm điện âm hút.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(27, 'D')"><span class="opt-key">D.</span><span class="opt-val">điện trường không đều của lược phân cực giấy, hút đầu gần mạnh hơn đẩy đầu xa.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-27" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Mẩu giấy vẫn trung hòa tổng điện tích trong suốt quá trình bị hút trước khi chạm vào lược.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Điện trường quanh chiếc lược là không đều, và nó không làm bứt toàn bộ electron khỏi giấy cách điện.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Mẩu giấy ban đầu trung hòa hoàn toàn về điện.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Điện trường của lược làm phân cực mẩu giấy (phía gần lược tích điện dương, phía xa tích điện âm). Vì điện trường càng gần lược càng mạnh (không đều), lực hút lên phía gần lớn hơn lực đẩy lên phía xa tạo ra hợp lực hút.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-28" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 28.</span> Xét phần mặt trụ bìa cứng của một lõi cuộn giấy vệ sinh (hở hai đầu). Khi áp dụng định lý Gauss $\oint_S \vec{E}\cdot d\vec{S} = \dfrac{Q_{\text{trong}}}{\varepsilon_0}$, nhận định nào sau đây <strong>đúng</strong> về mặt trụ này?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(28, 'A')"><span class="opt-key">A.</span><span class="opt-val">Có thể dùng làm mặt Gauss vì bề mặt bìa cứng có tính đối xứng trụ rất cao.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(28, 'B')"><span class="opt-key">B.</span><span class="opt-val">Không thể dùng làm mặt Gauss vì bìa cứng là chất cách điện không dẫn dòng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(28, 'C')"><span class="opt-key">C.</span><span class="opt-val">Không thể dùng làm mặt Gauss vì bề mặt trụ hở hai đầu không phải mặt kín.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(28, 'D')"><span class="opt-key">D.</span><span class="opt-val">Có thể dùng làm mặt Gauss miễn là đặt một sợi dây tích điện dọc theo trục.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-28" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Tính đối xứng chỉ giúp việc tính tích phân thuận tiện, điều kiện bắt buộc của mặt Gauss là phải khép kín.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Mặt Gauss là mặt tưởng tượng trong không gian, không phụ thuộc chất liệu dẫn hay cách điện.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Định lý Gauss áp dụng cho thông lượng qua một mặt kín $\oint_S$; mặt trụ lõi giấy hở hai đầu không phải mặt kín nên không thể làm mặt Gauss.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Khi đặt dây tích điện dọc trục, để áp dụng định lý Gauss vẫn bắt buộc phải đóng kín hai mặt đáy ở hai đầu hình trụ.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-29" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 29.</span> Trong máy lọc không khí tĩnh điện, hạt bụi tích điện âm đi vào vùng điện trường tĩnh hướng từ bản cực dương sang bản cực âm. Bỏ qua trọng lực và lực cản, nhận định nào sau đây <strong>đúng</strong> về hạt bụi?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(29, 'A')"><span class="opt-key">A.</span><span class="opt-val">Hạt bụi chịu lực điện cùng chiều đường sức nên dịch chuyển về bản cực âm.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(29, 'B')"><span class="opt-key">B.</span><span class="opt-val">Hạt bụi chịu lực ngược chiều đường sức và tiến về phía có điện thế cao hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(29, 'C')"><span class="opt-key">C.</span><span class="opt-val">Quỹ đạo của hạt bụi luôn trùng khít với đường sức điện bất kể vận tốc đầu.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(29, 'D')"><span class="opt-key">D.</span><span class="opt-val">Thế năng tĩnh điện của hạt bụi tăng dần khi nó tự chuyển động về bản dương.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-29" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Do hạt bụi tích điện âm ($q < 0$), lực điện $\vec{F} = q\vec{E}$ ngược chiều với $\vec{E}$ nên kéo hạt về bản cực dương.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Đường sức điện hướng theo chiều giảm điện thế (từ bản dương sang bản âm); hạt điện âm chịu lực ngược chiều $\vec{E}$ nên dịch chuyển về bản dương có điện thế cao hơn.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Khi vận tốc đầu của hạt bụi hợp góc với $\vec{E}$ (do quạt thổi ngang), quỹ đạo là đường parabol, không trùng đường sức.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Lực điện sinh công dương làm hạt tăng động năng và giảm thế năng tĩnh điện ($W_t = qV$ giảm khi $q < 0$ và $V$ tăng).</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-30" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 30.</span> Một con chim đậu bằng cả hai chân lên cùng một dây điện cao thế trần ($110\text{ kV}$ so với mặt đất) mà không bị điện giật. Giải thích nào sau đây <strong>đúng</strong> về mặt vật lý?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(30, 'A')"><span class="opt-key">A.</span><span class="opt-val">Hai chân chim sát nhau trên cùng một dây dẫn nên hiệu điện thế rất nhỏ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(30, 'B')"><span class="opt-key">B.</span><span class="opt-val">Lớp da chân chim có điện trở vô cùng lớn nên cách điện hoàn toàn với dây dẫn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(30, 'C')"><span class="opt-key">C.</span><span class="opt-val">Dòng điện chỉ chạy dọc theo lõi đồng bên trong dây mà không đi qua mặt ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(30, 'D')"><span class="opt-key">D.</span><span class="opt-val">Cơ thể chim bị nhiễm điện hưởng ứng trái dấu làm triệt tiêu điện thế dây dẫn.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-30" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Đoạn dây kim loại ngắn giữa hai chân chim có điện trở cực nhỏ nên hai chân gần như đẳng thế ($\Delta V \approx 0$), hầu như không có dòng điện chạy qua cơ thể chim.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Nếu chim chạm đồng thời vào dây pha và dây đất (hoặc hai dây pha khác nhau), lớp da chân không thể cách điện nổi $110\text{ kV}$ và chim sẽ bị giật ngay.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Dòng điện phân bố trên tiết diện dây dẫn, thậm chí với dòng xoay chiều còn có xu hướng tập trung gần bề mặt dây.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Khi tiếp xúc trực tiếp với dây, cơ thể chim đạt cùng điện thế $110\text{ kV}$ so với đất chứ không triệt tiêu điện thế dây.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-31" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 31.</span> Khi xét bản chất của điện trường tĩnh và mối liên hệ giữa cường độ điện trường $\vec{E}$ với điện thế $V$, phát biểu nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(31, 'A')"><span class="opt-key">A.</span><span class="opt-val">Điện trường tĩnh là điện trường có cường độ $\vec{E}$ bằng nhau tại mọi điểm.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(31, 'B')"><span class="opt-key">B.</span><span class="opt-val">Tại mọi điểm có điện thế $V = 0$ thì cường độ điện trường cũng phải bằng $0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(31, 'C')"><span class="opt-key">C.</span><span class="opt-val">Hai mặt đẳng thế ứng với hai giá trị điện thế khác nhau vẫn có thể cắt nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(31, 'D')"><span class="opt-key">D.</span><span class="opt-val">Vectơ cường độ $\vec{E}$ luôn vuông góc mặt đẳng thế và chỉ chiều giảm thế.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-31" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Đây là bẫy nhầm giữa *điện trường tĩnh* (không đổi theo thời gian, sinh bởi điện tích đứng yên) và *điện trường đều* (vectơ $\vec{E}$ như nhau tại mọi điểm).</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Tại trung điểm lưỡng cực điện ($+q, -q$), điện thế $V = 0$ nhưng cường độ điện trường $\vec{E} \neq \vec{0}$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Tại mỗi điểm chỉ có duy nhất một giá trị điện thế xác định nên các mặt đẳng thế khác mức không bao giờ cắt nhau.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Theo hệ thức $\vec{E} = -\nabla V$, vectơ $\vec{E}$ luôn vuông góc với mặt đẳng thế và chỉ theo chiều giảm của điện thế $V$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-32" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 32.</span> Đặt một điện tích điểm âm ($q < 0$) nằm trên trục đối xứng của một vành khuyên mảnh tích điện dương đều (cách tâm vành khuyên một đoạn ngắn), rồi thả nhẹ tự do. Bỏ qua trọng lực và lực cản, chuyển động của điện tích $q$ sẽ là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(32, 'A')"><span class="opt-key">A.</span><span class="opt-val">dao động qua lại đối xứng quanh tâm vành khuyên dọc theo trục đối xứng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(32, 'B')"><span class="opt-key">B.</span><span class="opt-val">chuyển động nhanh dần đều thẳng ra xa vô cùng theo chiều đường sức điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(32, 'C')"><span class="opt-key">C.</span><span class="opt-val">chuyển động nhanh dần đến tâm vành khuyên rồi dừng lại đứng yên tại tâm.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(32, 'D')"><span class="opt-key">D.</span><span class="opt-val">chuyển động tròn đều bao quanh mép ngoài của vành khuyên tích điện dương.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-32" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Trên trục đối xứng, điện trường của vành khuyên dương luôn hướng ra xa tâm $O$ về hai phía. Điện tích âm $q < 0$ chịu lực điện luôn hướng về tâm $O$ (lực kéo về), nên khi qua tâm $O$ theo quán tính nó đi sang phía bên kia, bị kéo ngược lại và dao động qua lại quanh tâm $O$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Điện tích âm bị vành khuyên dương hút về phía tâm chứ không bị đẩy ra xa.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Tại tâm $O$ lực điện bằng $0$ nhưng vận tốc hạt đạt cực đại nên theo quán tính hạt không dừng lại ở tâm.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Lực điện trên trục hoàn toàn nằm dọc theo trục đối xứng nên hạt chuyển động thẳng qua lại dọc trục.</div></div>
+      </div>
+    </div>
+    <h2 id="ch7">Phần IV. Chương 7 — Vật Dẫn &amp; Điện Môi Trong Điện Trường Tĩnh (Câu 33 – Câu 42)</h2>
+
+    <div class="question" id="q-33" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 33.</span> Một vật dẫn đặc bằng nhôm có hình dạng quả táo (có cả vùng lồi và vùng lõm) được tích điện và đặt cô lập ở trạng thái cân bằng tĩnh điện. Kết luận nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(33, 'A')"><span class="opt-key">A.</span><span class="opt-val">Mật độ điện tích phân bố giảm dần từ vùng lõi trung tâm ra ngoài bề mặt.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(33, 'B')"><span class="opt-key">B.</span><span class="opt-val">Điện thế tại các điểm trên bề mặt không đều, lớn nhất ở phần chỗ lõm sâu.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(33, 'C')"><span class="opt-key">C.</span><span class="opt-val">Mật độ điện tích phân bố đều khắp bề mặt và chỉ tập trung ở lớp mặt ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(33, 'D')"><span class="opt-key">D.</span><span class="opt-val">Điện thế tại mặt ngoài bằng với tại tâm, trong lòng vật không có điện tích.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-33" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Ở cân bằng tĩnh điện, trong lòng vật dẫn có $\vec{E} = \vec{0}$ nên không có điện tích dư bên trong lõi; toàn bộ điện tích dư phân bố trên bề mặt ngoài.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Toàn bộ vật dẫn ở cân bằng tĩnh điện là một khối đẳng thế nên mọi điểm trên mặt (lồi hay lõm) và bên trong đều có cùng một điện thế.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Điện tích chỉ nằm trên bề mặt nhưng mật độ điện tích mặt *không đều* vì vật không có dạng hình cầu (tập trung dày ở chỗ lồi nhọn, thưa ở chỗ lõm).</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Vật dẫn cân bằng tĩnh điện là khối đẳng thế ($V_{\text{mặt}} = V_{\text{tâm}}$) và mật độ điện tích khối bên trong lòng vật bằng $0$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-34" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 34.</span> Khi di chuyển ngoài trời gặp cơn giông sét dữ dội, ngồi yên bên trong ô tô đóng kín cửa có khung vỏ kim loại an toàn hơn nhiều so với đứng ngoài trời. Cơ sở vật lý chính của khả năng bảo vệ này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(34, 'A')"><span class="opt-key">A.</span><span class="opt-val">bốn bánh cao su cách điện ngăn hoàn toàn dòng sét truyền qua thân xe xuống đất.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(34, 'B')"><span class="opt-key">B.</span><span class="opt-val">vỏ kim loại tạo lồng Faraday dẫn dòng sét ngoài vỏ, giữ bên trong $E \approx 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(34, 'C')"><span class="opt-key">C.</span><span class="opt-val">không khí trong khoang xe kín có hằng số điện môi lớn hơn nhiều so với bên ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(34, 'D')"><span class="opt-key">D.</span><span class="opt-val">khung xe làm lệch hướng tia sét nhờ từ trường mạnh sinh ra từ động cơ đang chạy.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-34" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Tia sét đánh xuyên qua hàng kilômét không khí nên lớp lốp cao su ướt vài chục centimét không thể ngăn sét phóng từ vành xe xuống đất.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Khung vỏ kim loại kín hoạt động như lồng Faraday (màn chắn tĩnh điện): dòng điện sét đi dọc theo bề mặt ngoài vỏ kim loại xuống đất, giữ cường độ điện trường trong khoang hành khách gần bằng $0$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Không khí bên trong và bên ngoài xe đều có hằng số điện môi $\varepsilon \approx 1$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Từ trường từ động cơ ô tô quá yếu, không có khả năng làm lệch tia sét.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-35" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 35.</span> Trong kỹ thuật điện cao áp, các đầu nối và cực kim loại của thiết bị tĩnh điện thường được chế tạo dạng hình cầu nhẵn bóng, tránh các góc cạnh sắc nhọn. Mục đích của thiết kế này là để:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(35, 'A')"><span class="opt-key">A.</span><span class="opt-val">làm tăng mật độ điện tích mặt tại đầu nối nhằm lưu trữ nhiều điện tích hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(35, 'B')"><span class="opt-key">B.</span><span class="opt-val">làm giảm điện dung riêng của vật dẫn để hạn chế tổn hao năng lượng từ trường.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(35, 'C')"><span class="opt-key">C.</span><span class="opt-val">tránh tập trung điện tích tại chỗ nhọn gây điện trường mạnh làm phóng điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(35, 'D')"><span class="opt-key">D.</span><span class="opt-val">tạo ra phân bố điện trường đều xung quanh toàn bộ thiết bị cao áp trong trạm.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-35" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Thiết kế nhẵn bóng nhằm phân bố điện tích đều hơn, tránh mật độ điện tích cục bộ tăng vọt.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Mục đích ở đây là chống rò điện do phóng điện tĩnh điện, không liên quan tổn hao từ trường.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Do hiệu ứng mũi nhọn, nơi có bán kính cong nhỏ sẽ tập trung mật độ điện tích mặt $\sigma$ và điện trường $E = \sigma/\varepsilon_0$ rất lớn, dễ ion hóa không khí xung quanh gây phóng điện vầng quang.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Điện trường quanh hình cầu giảm theo $1/r^2$ chứ không phải điện trường đều.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-36" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 36.</span> Một vỏ cầu kim loại rỗng, ban đầu mang điện tích dương $+Q$, đặt cô lập trên giá cách điện. Người ta đưa một quả cầu nhỏ tích điện âm $-q$ vào giữ cố định ở tâm hốc rỗng (không chạm vỏ). Khi hệ đạt cân bằng tĩnh điện, phân bố điện tích trên vỏ cầu kim loại là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(36, 'A')"><span class="opt-key">A.</span><span class="opt-val">mặt trong mang điện tích $+q$, mặt ngoài mang điện tích $Q - q$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(36, 'B')"><span class="opt-key">B.</span><span class="opt-val">mặt trong mang điện tích $-q$, mặt ngoài mang điện tích $Q + q$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(36, 'C')"><span class="opt-key">C.</span><span class="opt-val">mặt trong không mang điện tích, mặt ngoài mang điện tích $Q$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(36, 'D')"><span class="opt-key">D.</span><span class="opt-val">mặt trong mang điện tích $+q$, mặt ngoài mang điện tích $Q + q$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-36" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Trong bề dày thành kim loại $E = 0$. Áp dụng định lý Gauss cho mặt cầu nằm trong thành kim loại cho $q_{\text{trong}} + (-q) = 0 \Rightarrow q_{\text{trong}} = +q$. Theo bảo toàn điện tích trên vỏ cô lập: $q_{\text{ngoài}} = Q - q_{\text{trong}} = Q - q$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Mặt trong phải nhiễm điện trái dấu với điện tích đặt trong hốc để triệt tiêu điện trường trong thành dẫn.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Chỉ khi không có điện tích bên trong hốc rỗng thì mặt trong mới không mang điện.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Vi phạm định luật bảo toàn điện tích vì tổng $q_{\text{trong}} + q_{\text{ngoài}} = Q + 2q \neq Q$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-37" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 37.</span> Một tụ điện phẳng không khí (hai bản rất rộng so với khoảng cách giữa chúng) được nạp điện rồi <strong>ngắt khỏi nguồn</strong>. Người ta kéo chậm hai bản tụ ra xa nhau để khoảng cách giữa chúng tăng gấp $4$ lần. Sau khi kéo, các đại lượng của tụ thay đổi thế nào?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(37, 'A')"><span class="opt-key">A.</span><span class="opt-val">Cường độ điện trường $E$ giảm $4$ lần, hiệu điện thế $U$ không đổi.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(37, 'B')"><span class="opt-key">B.</span><span class="opt-val">Cường độ điện trường $E$ không đổi, hiệu điện thế $U$ tăng $4$ lần.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(37, 'C')"><span class="opt-key">C.</span><span class="opt-val">Cường độ điện trường $E$ giảm $4$ lần, hiệu điện thế $U$ giảm $4$ lần.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(37, 'D')"><span class="opt-key">D.</span><span class="opt-val">Cường độ điện trường $E$ tăng $4$ lần, hiệu điện thế $U$ tăng $4$ lần.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-37" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Vì tụ đã ngắt nguồn nên điện tích $Q$ và mật độ $\sigma = Q/S$ không đổi, kéo theo $E = \sigma/\varepsilon_0$ không đổi.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Khi ngắt nguồn, $Q = \text{const} \Rightarrow E = \frac{Q}{\varepsilon_0 S} = \text{const}$. Khoảng cách $d$ tăng $4$ lần nên hiệu điện thế $U = Ed$ tăng $4$ lần (tương ứng điện dung $C$ giảm $4$ lần, năng lượng $W = Q^2/(2C)$ tăng $4$ lần nhờ công ngoại lực kéo hai bản hút nhau).</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Giảm cả $E$ và $U$ chỉ xảy ra nếu nhầm với trường hợp nối nguồn và đồng thời chèn điện môi.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Điện trường giữa hai bản phẳng rộng không phụ thuộc khoảng cách $d$ khi điện tích bản tụ giữ nguyên.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-38" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 38.</span> Một tụ điện phẳng không khí được nạp điện bằng nguồn một chiều rồi <strong>ngắt khỏi nguồn</strong>. Sau đó, đẩy từ từ một tấm thủy tinh (điện môi đồng chất có $\varepsilon > 1$) lấp đầy khoảng không gian giữa hai bản tụ. Đại lượng nào sau đây <strong>tăng lên</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(38, 'A')"><span class="opt-key">A.</span><span class="opt-val">Hiệu điện thế $U$ giữa hai bản tụ điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(38, 'B')"><span class="opt-key">B.</span><span class="opt-val">Năng lượng tĩnh điện $W$ tích trữ trong tụ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(38, 'C')"><span class="opt-key">C.</span><span class="opt-val">Cường độ điện trường $E$ trong lòng tụ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(38, 'D')"><span class="opt-key">D.</span><span class="opt-val">Điện dung $C$ của hệ hai bản tụ phẳng.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-38" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Ngắt nguồn nên $Q$ không đổi; $C$ tăng $\varepsilon$ lần làm $U = Q/C$ giảm $\varepsilon$ lần.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Năng lượng $W = \frac{Q^2}{2C}$ giảm $\varepsilon$ lần (phần giảm biến thành công điện hút tấm điện môi vào khe tụ).</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Cường độ điện trường $E = U/d = \frac{E_0}{\varepsilon}$ giảm $\varepsilon$ lần do điện trường phân cực trong điện môi ngược chiều điện trường ngoài.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Chèn điện môi lấp đầy khe tụ làm điện dung tăng $\varepsilon$ lần: $C = \varepsilon C_0 = \frac{\varepsilon\varepsilon_0 S}{d}$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-39" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 39.</span> Lặp lại thí nghiệm đẩy tấm điện môi ($\varepsilon > 1$) lấp đầy khoảng giữa hai bản tụ phẳng, nhưng lần này hai bản tụ vẫn <strong>luôn được nối với nguồn điện</strong> có hiệu điện thế không đổi $U_0$. Nhận định nào sau đây <strong>đúng</strong> sau khi chèn điện môi?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(39, 'A')"><span class="opt-key">A.</span><span class="opt-val">Cường độ điện trường trong tụ giảm $\varepsilon$ lần nhờ điện tích liên kết chắn bớt.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(39, 'B')"><span class="opt-key">B.</span><span class="opt-val">Điện tích tự do trên bản tụ không đổi vì hiệu điện thế nguồn $U_0$ giữ nguyên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(39, 'C')"><span class="opt-key">C.</span><span class="opt-val">Cường độ điện trường trong tụ không đổi nhưng mật độ điện tích bản tụ tăng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(39, 'D')"><span class="opt-key">D.</span><span class="opt-val">Năng lượng dự trữ của tụ giảm $\varepsilon$ lần do nguồn điện hút bớt điện tích về.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-39" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Vẫn nối nguồn giữ $U_0 = \text{const}$ và khoảng cách $d$ không đổi nên điện trường tổng hợp $E = U_0/d$ giữ nguyên.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Điện dung $C$ tăng $\varepsilon$ lần nên nguồn bơm thêm điện tích làm $Q = C U_0$ tăng $\varepsilon$ lần.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. $E = U_0/d$ không đổi, trong khi nguồn cung cấp thêm điện tích tự do làm $\sigma = Q/S$ tăng $\varepsilon$ lần để bù phần điện trường bị điện môi phân cực làm yếu đi.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Năng lượng tụ $W = \frac{1}{2}CU_0^2$ tăng $\varepsilon$ lần nhờ công của nguồn điện.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-40" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 40.</span> Khi đưa mép một tấm điện môi rắn (đang trung hòa điện) lại gần khe hở của một tụ điện phẳng đã tích điện và ngắt nguồn, tấm điện môi tự bị hút mạnh vào bên trong khe tụ. Nguyên nhân trực tiếp của lực hút này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(40, 'A')"><span class="opt-key">A.</span><span class="opt-val">điện trường đều bên trong lòng tụ tác dụng lực hút song song với hai bản tụ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(40, 'B')"><span class="opt-key">B.</span><span class="opt-val">điện trường rìa không đều ở mép tụ tác dụng lực lên các điện tích phân cực.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(40, 'C')"><span class="opt-key">C.</span><span class="opt-val">tấm điện môi bị nhiễm điện trái dấu do tiếp xúc trực tiếp với không khí ẩm.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(40, 'D')"><span class="opt-key">D.</span><span class="opt-val">áp suất không khí ngoài khe tụ lớn hơn áp suất tĩnh điện ở bên trong khe tụ.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-40" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Điện trường đều trong lòng tụ vuông góc với hai bản tụ nên không thể tạo lực kéo dọc song song hai bản.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Điện trường rìa ở mép tụ là không đều và có thành phần hướng dọc vào trong khe, tác dụng lực kéo lên các lưỡng cực phân cực ở đầu tấm điện môi (phù hợp xu hướng giảm thế năng $W = Q^2/(2C)$).</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Hiện tượng vẫn xảy ra tương tự ngay cả khi đặt tụ điện trong chân không khô.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Lực hút thuần túy có bản chất tĩnh điện, không do chênh lệch áp suất không khí.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-41" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 41.</span> Trong kỹ thuật điện tử, người ta thường đặt lớp gốm, mica hoặc màng polyme giữa hai bản cực tụ điện thay vì dùng khe không khí. Ngoài tác dụng tăng điện dung, lớp điện môi rắn này còn mang lại ưu điểm thực tế quan trọng nào?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(41, 'A')"><span class="opt-key">A.</span><span class="opt-val">Cho phép dòng điện một chiều chạy ổn định qua tụ giúp nạp năng lượng nhanh hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(41, 'B')"><span class="opt-key">B.</span><span class="opt-val">Triệt tiêu hoàn toàn mọi lực hút tĩnh điện giữa hai bản cực mang điện trái dấu.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(41, 'C')"><span class="opt-key">C.</span><span class="opt-val">Giữ cho điện thế giữa hai bản tụ luôn tăng tự động khi nhiệt độ mạch tăng cao.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(41, 'D')"><span class="opt-key">D.</span><span class="opt-val">Chịu được cường độ điện trường giới hạn lớn hơn, hạn chế hiện tượng đánh thủng.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-41" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Điện môi là chất cách điện nhằm ngăn dòng điện một chiều chạy xuyên qua giữa hai bản tụ.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Hai bản tụ trái dấu vẫn hút nhau; lớp điện môi rắn ngăn cơ học không cho chúng chạm chập chứ không triệt tiêu lực hút.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Điện môi không tự làm tăng điện thế của tụ khi nhiệt độ tăng.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Gốm, mica, polyme có điện trường đánh thủng cao hơn nhiều lần so với không khí, giúp tụ chịu được điện áp cao hơn và thiết kế nhỏ gọn hơn.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-42" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 42.</span> Vỏ kim loại của nhiều thiết bị gia dụng (máy giặt, lò vi sóng, bình nóng lạnh) được nối dây tiếp địa xuống đất. Xét về mặt tĩnh điện và an toàn điện, tác dụng chính của dây tiếp địa là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(42, 'A')"><span class="opt-key">A.</span><span class="opt-val">giữ vỏ kim loại ở điện thế gần bằng điện thế đất nếu xảy ra rò điện ra vỏ máy.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(42, 'B')"><span class="opt-key">B.</span><span class="opt-val">ngăn không cho dòng điện xoay chiều đi vào động cơ khi hiệu điện thế tăng vọt.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(42, 'C')"><span class="opt-key">C.</span><span class="opt-val">biến vỏ máy thành nguồn tích điện dự trữ để cung cấp lại cho mạch khi mất điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(42, 'D')"><span class="opt-key">D.</span><span class="opt-val">làm tăng hằng số điện môi của lớp sơn cách điện phủ trên bề mặt ngoài vỏ máy.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-42" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Dây nối đất giữ vỏ kim loại ở điện thế $V \approx V_{\text{đất}} = 0$, dẫn dòng rò trực tiếp xuống đất (đồng thời làm aptomat ngắt mạch), tránh tạo hiệu điện thế nguy hiểm giữa vỏ máy và người chạm vào.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Dây tiếp địa nối vào vỏ máy chứ không mắc nối tiếp trên đường dây nguồn cấp vào động cơ.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Nối đất nhằm xả dòng rò xuống đất, không có chức năng lưu trữ năng lượng.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Hằng số điện môi là tính chất nội tại của vật liệu sơn, không đổi do nối tiếp địa.</div></div>
+      </div>
+    </div>
+    <h2 id="ch8">Phần V. Chương 8 — Từ Trường Tĩnh (Câu 43 – Câu 52)</h2>
+
+    <div class="question" id="q-43" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 43.</span> Các hạt mang điện (proton, electron) từ gió Mặt Trời bay vào từ trường Trái Đất với vận tốc hợp góc nhọn so với đường sức từ. Dưới tác dụng của từ trường Trái Đất, các hạt này sẽ:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(43, 'A')"><span class="opt-key">A.</span><span class="opt-val">bay thẳng xuyên qua khí quyển xuống vùng xích đạo do động năng ban đầu rất lớn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(43, 'B')"><span class="opt-key">B.</span><span class="opt-val">bị lực Lorentz tăng tốc mạnh dần rồi phản xạ ngược trở lại không gian vũ trụ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(43, 'C')"><span class="opt-key">C.</span><span class="opt-val">chuyển động xoắn ốc dọc theo đường sức từ và có xu hướng hội tụ về hai cực.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(43, 'D')"><span class="opt-key">D.</span><span class="opt-val">quay tròn tại chỗ ở vùng xích đạo mà không thể dịch chuyển dọc theo đường sức.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-43" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Thành phần vận tốc vuông góc với $\vec{B}$ chịu lực Lorentz bẻ cong quỹ đạo nên hạt không bay thẳng xuống xích đạo.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Lực từ Lorentz luôn vuông góc với vận tốc $\vec{v}$ nên không sinh công và không thể làm tăng tốc độ hạt.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Kết hợp chuyển động tròn do $v_\perp$ và tịnh tiến dọc đường sức do $v_\parallel$, hạt chuyển động xoắn ốc bị giữ trong vành đai Van Allen và hội tụ về hai cực địa từ, va chạm khí quyển tạo nên hiện tượng cực quang.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nhờ thành phần vận tốc song song đường sức ($v_\parallel \neq 0$), hạt vẫn tịnh tiến dọc đường sức về hai cực.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-44" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 44.</span> Khi cưa đôi một thanh nam châm thẳng ở chính giữa thành hai đoạn nhỏ hơn, ta vẫn thu được hai thanh nam châm mới đều có đủ cả cực Bắc lẫn cực Nam. Kết quả thực nghiệm này phản ánh trực tiếp hệ quả nào của Định lý Gauss cho từ trường ($\oint_S \vec{B}\cdot d\vec{S} = 0$)?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(44, 'A')"><span class="opt-key">A.</span><span class="opt-val">Từ trường do nam châm vĩnh cửu tạo ra là từ trường đều ở mọi điểm xung quanh.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(44, 'B')"><span class="opt-key">B.</span><span class="opt-val">Không tồn tại đơn cực từ riêng lẻ và mọi đường sức từ đều là đường cong kín.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(44, 'C')"><span class="opt-key">C.</span><span class="opt-val">Đường sức từ luôn xuất phát ở cực Nam bên ngoài và đi vào cực Bắc của nam châm.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(44, 'D')"><span class="opt-key">D.</span><span class="opt-val">Từ thông gửi qua bất kỳ mặt hở phẳng nào đặt gần nam châm cũng luôn bằng không.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-44" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Từ trường nam châm thẳng là từ trường không đều, mạnh gần hai cực và yếu dần khi ra xa.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Hệ thức $\oint_S \vec{B}\cdot d\vec{S} = 0$ chứng tỏ số đường sức đi vào và đi ra mọi mặt kín luôn bằng nhau, nghĩa là không tồn tại đơn cực từ cô lập và mọi đường sức từ đều khép kín.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Bên ngoài thanh nam châm, đường sức từ đi ra ở cực Bắc (N) và đi vào ở cực Nam (S); bên trong đi từ S sang N.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Định lý Gauss chỉ áp dụng cho mặt kín; từ thông qua một mặt hở nói chung khác $0$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-45" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 45.</span> Khi sử dụng la bàn từ để định hướng trên bề mặt Trái Đất, phát biểu nào sau đây <strong>sai</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(45, 'A')"><span class="opt-key">A.</span><span class="opt-val">Kim la bàn là một lưỡng cực từ, chịu momen lực định hướng theo từ trường.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(45, 'B')"><span class="opt-key">B.</span><span class="opt-val">Khi xảy ra bão từ do bức xạ Mặt Trời, kim la bàn có thể bị nhiễu loạn mạnh.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(45, 'C')"><span class="opt-key">C.</span><span class="opt-val">Ở trạng thái cân bằng bền, momen từ của kim cùng chiều cảm ứng từ địa phương.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(45, 'D')"><span class="opt-key">D.</span><span class="opt-val">Từ trường Trái Đất hoàn toàn không đổi theo thời gian tại mọi vị trí địa lý.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-45" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng (không chọn). Kim nam châm là một lưỡng cực từ chịu momen lực $\vec{\tau} = \vec{\mu}\times\vec{B}$ để xoay dọc đường sức từ.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng (không chọn). Bão từ gây nhiễu loạn mạnh từ trường Trái Đất khiến kim la bàn dao động và sai lệch lớn.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng (không chọn). Thế năng từ $U = -\vec{\mu}\cdot\vec{B}$ cực tiểu (cân bằng bền) khi $\vec{\mu}$ cùng chiều $\vec{B}$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai (đáp án cần chọn). Từ trường Trái Đất biến thiên theo thời gian (vị trí cực từ dịch chuyển chậm theo năm tháng và biến động nhanh khi có bão từ).</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-46" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 46.</span> Một hạt mang điện $q$ chuyển động với vận tốc $\vec{v}$ đi vào vùng có từ trường tĩnh $\vec{B}$ chịu tác dụng của lực từ Lorentz $\vec{F} = q\vec{v}\times\vec{B}$. Đặc điểm bản chất nào sau đây của lực từ này là <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(46, 'A')"><span class="opt-key">A.</span><span class="opt-val">Lực từ luôn vuông góc với $\vec{v}$ nên không sinh công và không đổi tốc độ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(46, 'B')"><span class="opt-key">B.</span><span class="opt-val">Lực từ luôn cùng phương với vận tốc $\vec{v}$ nên làm tăng dần động năng của hạt điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(46, 'C')"><span class="opt-key">C.</span><span class="opt-val">Lực từ chỉ vuông góc với cảm ứng từ $\vec{B}$, còn góc với vận tốc $\vec{v}$ có thể bất kỳ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(46, 'D')"><span class="opt-key">D.</span><span class="opt-val">Lực từ vẫn có độ lớn khác không ngay cả khi hạt mang điện nằm đứng yên trong $\vec{B}$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-46" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Theo tính chất tích có hướng, $\vec{F} \perp \vec{v}$ và $\vec{F} \perp \vec{B}$ tại mọi thời điểm, nên công suất $P = \vec{F}\cdot\vec{v} = 0$; từ trường tĩnh chỉ làm đổi hướng vận tốc chứ không đổi tốc độ hay động năng hạt.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Lực từ vuông góc với $\vec{v}$, không bao giờ cùng phương với vận tốc chuyển động.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. $\vec{F}$ đồng thời vuông góc với cả hai vectơ $\vec{v}$ và $\vec{B}$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Khi hạt đứng yên ($v = 0$), lực từ $F = |q|vB\sin\alpha = 0$; từ trường tĩnh chỉ tác dụng lực lên điện tích đang chuyển động.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-47" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 47.</span> Phóng một chùm electron với vận tốc ban đầu $\vec{v}_0$ vào trong một vùng không gian chỉ có từ trường tĩnh đều $\vec{B}$ (bỏ qua trọng lực). Để các electron vẫn giữ nguyên quỹ đạo chuyển động thẳng đều không bị lệch hướng, góc hợp bởi $\vec{v}_0$ và $\vec{B}$ phải bằng:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(47, 'A')"><span class="opt-key">A.</span><span class="opt-val">$90^\circ$ để lực từ đóng vai trò hướng tâm giữ ổn định chuyển động.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(47, 'B')"><span class="opt-key">B.</span><span class="opt-val">$45^\circ$ để hai thành phần vận tốc dọc và ngang cân bằng với nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(47, 'C')"><span class="opt-key">C.</span><span class="opt-val">$0^\circ$ hoặc $180^\circ$ để độ lớn lực từ tác dụng lên hạt bằng $0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(47, 'D')"><span class="opt-key">D.</span><span class="opt-val">$60^\circ$ để thành phần lực từ ngược chiều triệt tiêu quán tính ban đầu.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-47" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Khi góc là $90^\circ$, lực từ đạt cực đại làm electron chuyển động tròn đều chứ không đi thẳng.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Khi góc là $45^\circ$, electron chuyển động theo đường xoắn ốc dọc theo đường sức từ.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Độ lớn lực Lorentz $F = |q|v_0 B\sin\alpha$ chỉ triệt tiêu khi $\sin\alpha = 0$, tức $\alpha = 0^\circ$ hoặc $\alpha = 180^\circ$ ($\vec{v}_0 \parallel \vec{B}$).</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Ở góc $60^\circ$, lực từ khác $0$ và làm hạt đi theo quỹ đạo xoắn ốc.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-48" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 48.</span> Một electron và một proton chuyển động với cùng tốc độ $v$ và cùng hướng, bay vuông góc vào một vùng từ trường đều $\vec{B}$. So sánh lực từ tác dụng lên hai hạt ngay khi chúng đi vào từ trường:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(48, 'A')"><span class="opt-key">A.</span><span class="opt-val">Cùng chiều nhau nhưng độ lớn tác dụng lên proton lớn hơn $1836$ lần.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(48, 'B')"><span class="opt-key">B.</span><span class="opt-val">Ngược chiều nhau nhưng độ lớn tác dụng lên electron lớn hơn $1836$ lần.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(48, 'C')"><span class="opt-key">C.</span><span class="opt-val">Bằng nhau về độ lớn và vuông góc với nhau do khác nhau về khối lượng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(48, 'D')"><span class="opt-key">D.</span><span class="opt-val">Bằng nhau về độ lớn và ngược chiều vì hai hạt mang điện trái dấu.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-48" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Lực từ $F = |q|vB$ không phụ thuộc vào khối lượng của hạt; chỉ bán kính quỹ đạo $R = mv/(|q|B)$ mới tỉ lệ với khối lượng.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Khối lượng khác nhau làm gia tốc hướng tâm của electron lớn hơn $1836$ lần, không phải làm độ lớn lực từ lớn hơn.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Cả hai lực cùng nằm trên một đường thẳng vuông góc mặt phẳng chứa $(\vec{v}, \vec{B})$, chỉ ngược chiều nhau chứ không vuông góc nhau.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Electron ($q = -e$) và proton ($q = +e$) có cùng độ lớn điện tích $e$ nhưng trái dấu, cùng $\vec{v}$ và $\vec{B}$, nên chịu hai lực từ $\vec{F} = q\vec{v}\times\vec{B}$ bằng nhau về độ lớn và ngược chiều nhau.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-49" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 49.</span> Một hạt mang điện bay vào vùng không gian có đồng thời điện trường đều $\vec{E}$ và từ trường đều $\vec{B}$ vuông góc nhau (bỏ qua trọng lực). Người ta quan sát thấy hạt tiếp tục bay thẳng đều với vectơ vận tốc $\vec{v}$ không đổi. Điều kiện vật lý phù hợp với hiện tượng này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(49, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\vec{v}$ vuông góc với cả $\vec{E}$ và $\vec{B}$, có độ lớn $v = E/B$ để hai lực triệt tiêu nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(49, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\vec{v}$ hướng song song với $\vec{E}$, có độ lớn $v = E/B$ để lực điện cân bằng lực từ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(49, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\vec{v}$ hướng song song với $\vec{B}$, có độ lớn bất kỳ vì cả hai lực đều bằng không.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(49, 'D')"><span class="opt-key">D.</span><span class="opt-val">$\vec{v}$ vuông góc với cả $\vec{E}$ và $\vec{B}$, có độ lớn $v = B/E$ để hai lực triệt tiêu nhau.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-49" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Khi $\vec{v} \perp \vec{E}$ và $\vec{v} \perp \vec{B}$ (theo chiều thích hợp sao cho lực từ ngược chiều lực điện), hai lực cân bằng khi $|q|E = |q|vB \Rightarrow v = E/B$ (không phụ thuộc dấu điện tích hay khối lượng hạt).</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Nếu $\vec{v} \parallel \vec{E}$ thì lực từ vuông góc $\vec{E}$ nên không thể cân bằng với lực điện dọc theo $\vec{E}$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Nếu $\vec{v} \parallel \vec{B}$ thì lực từ bằng $0$, nhưng lực điện $q\vec{E} \neq \vec{0}$ vẫn làm lệch hướng hạt.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Từ $qE = qvB$ suy ra $v = E/B$, không phải $B/E$ (thứ nguyên của $B/E$ là $\text{s/m}$).</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-50" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 50.</span> Nguyên lý quay của động cơ điện một chiều dựa trên momen lực từ tác dụng lên khung dây phẳng mang dòng điện $I$ đặt trong từ trường đều $\vec{B}$. Độ lớn momen lực từ tác dụng lên khung dây đạt giá trị <strong>cực đại</strong> khi:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(50, 'A')"><span class="opt-key">A.</span><span class="opt-val">mặt phẳng khung dây đặt vuông góc với vectơ cảm ứng từ $\vec{B}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(50, 'B')"><span class="opt-key">B.</span><span class="opt-val">mặt phẳng khung dây hợp với vectơ cảm ứng từ $\vec{B}$ một góc $45^\circ$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(50, 'C')"><span class="opt-key">C.</span><span class="opt-val">mặt phẳng khung dây đặt song song với vectơ cảm ứng từ $\vec{B}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(50, 'D')"><span class="opt-key">D.</span><span class="opt-val">vectơ pháp tuyến của khung dây hướng cùng chiều với cảm ứng từ $\vec{B}$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-50" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Khi mặt phẳng khung vuông góc $\vec{B}$ thì vectơ momen từ $\vec{\mu}$ song song $\vec{B}$ ($\theta = 0^\circ$ hoặc $180^\circ$), momen lực $\tau = \mu B\sin\theta = 0$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Ở góc $45^\circ$, momen lực chỉ đạt $\frac{\sqrt{2}}{2}$ giá trị cực đại.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Khi mặt phẳng khung song song với $\vec{B}$ thì vectơ pháp tuyến (và momen từ $\vec{\mu}$) vuông góc với $\vec{B}$ ($\theta = 90^\circ$), nên momen lực $\tau = NISB\sin 90^\circ = NISB$ đạt cực đại.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Pháp tuyến cùng chiều $\vec{B}$ ứng với vị trí cân bằng bền của khung dây, lúc này momen lực bằng $0$.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-51" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 51.</span> Trên đường dây gồm hai sợi dây dẫn thẳng đặt song song gần nhau mang dòng điện đi và về (ngược chiều, cùng cường độ $I$), khi xảy ra sự cố ngắn mạch làm dòng điện tăng vọt, hai sợi dây thường bị bật tách mạnh ra xa nhau. Giải thích nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(51, 'A')"><span class="opt-key">A.</span><span class="opt-val">Dòng điện lớn làm hai dây tích điện cùng dấu nên đẩy nhau bằng lực tĩnh điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(51, 'B')"><span class="opt-key">B.</span><span class="opt-val">Hai dòng điện ngược chiều gây lực từ đẩy nhau tỉ lệ với bình phương dòng điện.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(51, 'C')"><span class="opt-key">C.</span><span class="opt-val">Từ trường ở bên ngoài hai dây bị triệt tiêu hoàn toàn nên không khí đẩy dây ra.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(51, 'D')"><span class="opt-key">D.</span><span class="opt-val">Nhiệt lượng tỏa ra khi ngắn mạch làm giãn nở khí giữa hai dây tạo áp suất đẩy.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-51" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Dây dẫn mang dòng điện vẫn trung hòa điện tổng thể nên lực tĩnh điện giữa hai dây không phải nguyên nhân.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Hai dòng điện thẳng song song ngược chiều đẩy nhau bằng lực Ampère trên mỗi đơn vị chiều dài $f = \frac{\mu_0 I^2}{2\pi d}$, tăng rất mạnh theo $I^2$ khi xảy ra ngắn mạch.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Từ trường bên ngoài hai dây thẳng song song không bị triệt tiêu hoàn toàn, và bản chất lực bật tách là lực từ.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Lực bật tách tức thời khi ngắn mạch là lực từ Ampère (lực điện động), không phải do giãn nở không khí.</div></div>
+      </div>
+    </div>
+
+    <div class="question" id="q-52" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 52.</span> Dây cáp đồng trục (dùng trong truyền hình cáp, dây ăng-ten) gồm lõi dây dẫn bên trong và lớp lưới kim loại bọc đồng trục bên ngoài, mang hai dòng điện cùng cường độ $I$ nhưng chạy <strong>ngược chiều nhau</strong>. Ưu điểm lớn nhất về mặt từ trường của cấu trúc này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(52, 'A')"><span class="opt-key">A.</span><span class="opt-val">triệt tiêu hoàn toàn từ trường ở lớp cách điện giữa lõi dây và lớp lưới ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(52, 'B')"><span class="opt-key">B.</span><span class="opt-val">làm tăng gấp đôi cảm ứng từ ở bên ngoài cáp để khuếch đại công suất tín hiệu.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(52, 'C')"><span class="opt-key">C.</span><span class="opt-val">giúp hai dòng điện ngược chiều hút mạnh vào nhau giữ cố định lõi dây trung tâm.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(52, 'D')"><span class="opt-key">D.</span><span class="opt-val">triệt tiêu từ trường bên ngoài vỏ cáp, hạn chế gây nhiễu cho các mạch lân cận.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-52" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Trong lớp cách điện giữa lõi và vỏ ($a < r < b$), dòng điện bao bởi đường tròn Ampère là $I \neq 0$ nên $B = \frac{\mu_0 I}{2\pi r} \neq 0$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Cảm ứng từ bên ngoài cáp bị triệt tiêu về $0$ chứ không tăng gấp đôi.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Hai dòng điện ngược chiều đẩy nhau chứ không hút nhau.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Theo định lý Ampère cho vòng tròn đồng trục nằm ngoài vỏ cáp ($r > b$), tổng đại số dòng điện xuyên qua là $I - I = 0 \Rightarrow B_{\text{ngoài}} = 0$, giúp chống nhiễu từ cho các thiết bị xung quanh.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const TOTAL = 52;
+    const answered = new Map();
+
+    function updateStatus() {
+      let correct = 0;
+      answered.forEach(ok => { if (ok) correct++; });
+      document.getElementById('status').textContent = `Đã làm: ${answered.size}/${TOTAL} | Đúng: ${correct}`;
+    }
+
+    function checkAnswer(num, chosen) {
+      if (answered.has(num)) return;
+      const card = document.getElementById('q-' + num);
+      const correctAns = card.dataset.ans;
+      const isRight = chosen === correctAns;
+      answered.set(num, isRight);
+
+      const btns = card.querySelectorAll('.opt-btn');
+      btns.forEach(btn => {
+        const opt = btn.dataset.opt;
+        const mark = btn.querySelector('.opt-mark');
+        btn.disabled = true;
+
+        if (opt === correctAns) {
+          btn.classList.add('is-correct');
+          mark.textContent = isRight ? '[Đúng]' : '[Đáp án đúng]';
+        } else if (opt === chosen && !isRight) {
+          btn.classList.add('is-wrong');
+          mark.textContent = '[Sai]';
+        } else {
+          btn.classList.add('is-muted');
+        }
+      });
+
+      document.getElementById('exp-' + num).hidden = false;
+      updateStatus();
+    }
+
+    function resetAll() {
+      answered.clear();
+      document.querySelectorAll('.question').forEach(card => {
+        card.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('is-correct', 'is-wrong', 'is-muted');
+          btn.querySelector('.opt-mark').textContent = '';
+        });
+        card.querySelector('.explanation').hidden = true;
+      });
+      updateStatus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
